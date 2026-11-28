@@ -41,16 +41,16 @@ import VirtualizedGrid from './VirtualizedGrid.jsx';
 import MotionIcon from './MotionIcon.jsx';
 
 const PANEL_TITLES = {
-  templates: 'Templates (3,200+)',
-  elements: 'Elements & Shapes',
-  motion: 'Motion Graphics (1,152)',
-  stickers: 'Creator Stickers',
+  templates: 'Templates',
+  elements: 'Elements',
+  motion: 'Motion',
+  stickers: 'Stickers',
   text: 'Typography',
-  tools: 'Creator Tools',
-  uploads: 'Media Uploads',
-  draw: 'Freehand Draw',
-  brand: 'Brand & Backgrounds',
-  projects: 'Saved Projects',
+  tools: 'Tools',
+  uploads: 'Uploads',
+  draw: 'Draw',
+  brand: 'Brand',
+  projects: 'Projects',
 };
 
 const SHAPE_BUTTONS = [
@@ -142,7 +142,7 @@ export default function SideDrawer({
     return allTemplates.filter((t) => {
       if (onlyFavs && !favorites.includes(t.id)) return false;
       if (tplCategory !== 'All' && t.category !== tplCategory) return false;
-      if (q && !t.searchText.includes(q)) return false;
+      if (q && !`${t.name} ${t.category}`.toLowerCase().includes(q)) return false;
       return true;
     });
   }, [allTemplates, templateQuery, tplCategory, onlyFavs, favorites]);
@@ -188,7 +188,7 @@ export default function SideDrawer({
         </button>
       </div>
 
-      {/* 1. TEMPLATES (3,200+ Virtualized) */}
+      {/* 1. TEMPLATES */}
       {activePanel === 'templates' && (
         <div className="flex-1 min-h-0 flex flex-col p-3 gap-2.5 overflow-hidden">
           <div className="glass-pill flex items-center gap-2 px-3 h-9 rounded-xl shrink-0">
@@ -197,7 +197,7 @@ export default function SideDrawer({
               type="search"
               value={templateQuery}
               onChange={(e) => setTemplateQuery(e.target.value)}
-              placeholder="Search 3,200+ templates..."
+              placeholder="Search templates..."
               aria-label="Search templates"
               className="w-full bg-transparent text-xs outline-none"
               style={{ color: 'var(--ink-primary)' }}
@@ -208,15 +208,15 @@ export default function SideDrawer({
             <button
               type="button"
               onClick={() => setOnlyFavs((v) => !v)}
-              className="px-2 py-1 rounded-full text-[10px] font-bold shrink-0 inline-flex items-center gap-1 border"
+              aria-label="Filter saved templates"
+              className="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 inline-flex items-center gap-1 border"
               style={{
                 borderColor: onlyFavs ? 'var(--accent-coral)' : 'var(--border)',
                 color: onlyFavs ? 'var(--accent-coral)' : 'var(--ink-secondary)',
                 backgroundColor: onlyFavs ? 'rgba(255,90,54,0.12)' : 'transparent',
               }}
             >
-              <Heart size={10} fill={onlyFavs ? 'currentColor' : 'none'} />
-              <span>{favorites.length}</span>
+              <Heart size={11} fill={onlyFavs ? 'currentColor' : 'none'} />
             </button>
             {STUDIO_CATEGORIES.map((cat) => {
               const active = cat === tplCategory;
@@ -225,7 +225,7 @@ export default function SideDrawer({
                   key={cat}
                   type="button"
                   onClick={() => setTplCategory(cat)}
-                  className="px-2.5 py-1 rounded-full text-[10px] font-semibold shrink-0 transition-colors"
+                  className="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 transition-colors"
                   style={{
                     backgroundColor: active ? 'var(--cta-bg)' : 'var(--glass-subtle)',
                     color: active ? 'var(--cta-ink)' : 'var(--ink-secondary)',
@@ -237,66 +237,44 @@ export default function SideDrawer({
             })}
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-mono px-0.5 shrink-0" style={{ color: 'var(--ink-muted)' }}>
-            <span>{filteredTemplates.length.toLocaleString()} templates</span>
-            <span>60fps virtual scroll</span>
-          </div>
-
-          <VirtualizedGrid
-            items={filteredTemplates}
-            columns={2}
-            rowHeight={122}
-            gap={8}
-            className="flex-1 min-h-0 pr-0.5"
-            renderItem={(tpl) => {
+          <div className="flex-1 overflow-y-auto grid grid-cols-2 gap-2.5 pr-0.5 content-start">
+            {filteredTemplates.map((tpl) => {
               const isFav = favorites.includes(tpl.id);
               return (
                 <div
-                  className="group relative rounded-xl border overflow-hidden flex flex-col transition-all hover:border-[var(--accent)]"
+                  key={tpl.id}
+                  className="group relative rounded-2xl border overflow-hidden flex flex-col transition-all hover:border-[var(--accent)] hover:-translate-y-0.5"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--glass-subtle)' }}
                 >
                   <button
                     type="button"
-                    data-testid={`template-${tpl.index}`}
+                    data-testid={`template-${tpl.id}`}
                     onClick={() => onApplyTemplate(tpl)}
-                    className="flex-1 p-2 text-left flex flex-col justify-between overflow-hidden"
-                    style={{
-                      background: `linear-gradient(135deg, ${tpl.palette.bg} 0%, ${tpl.palette.bg2} 100%)`,
-                      color: tpl.palette.ink,
-                    }}
-                  >
-                    <span
-                      className="text-[8px] font-mono font-bold uppercase px-1.5 py-0.5 rounded w-fit"
-                      style={{ backgroundColor: tpl.palette.accent, color: tpl.palette.accentInk }}
-                    >
-                      {tpl.badge}
-                    </span>
-                    <div className="text-[11px] font-extrabold leading-tight line-clamp-2" style={{ fontFamily: tpl.fontCombo.heading }}>
-                      {tpl.heading}
-                    </div>
-                  </button>
-                  <div className="px-2 py-1 flex items-center justify-between gap-1" style={{ backgroundColor: 'var(--surface)' }}>
-                    <span className="text-[9px] font-semibold truncate" style={{ color: 'var(--ink-secondary)' }}>
-                      {tpl.category}
+                    className="w-full aspect-[4/5] overflow-hidden block [&>svg]:w-full [&>svg]:h-full [&>svg]:block"
+                    dangerouslySetInnerHTML={{ __html: tpl.previewSvg }}
+                  />
+                  <div className="px-2.5 py-2 flex items-center justify-between gap-1" style={{ backgroundColor: 'var(--surface)' }}>
+                    <span className="text-xs font-semibold truncate" style={{ color: 'var(--ink-primary)' }}>
+                      {tpl.name}
                     </span>
                     <button
                       type="button"
                       onClick={() => onToggleFavorite(tpl.id)}
                       aria-label={isFav ? 'Remove favorite' : 'Favorite template'}
-                      className="w-5 h-5 rounded-full inline-flex items-center justify-center"
+                      className="w-6 h-6 rounded-full inline-flex items-center justify-center shrink-0"
                       style={{ color: isFav ? '#e11d48' : 'var(--ink-muted)' }}
                     >
-                      <Heart size={10} fill={isFav ? 'currentColor' : 'none'} />
+                      <Heart size={12} fill={isFav ? 'currentColor' : 'none'} />
                     </button>
                   </div>
                 </div>
               );
-            }}
-          />
+            })}
+          </div>
         </div>
       )}
 
-      {/* 2. MOTION GRAPHICS (1,152+ Virtualized Live Previews) */}
+      {/* 2. MOTION GRAPHICS */}
       {activePanel === 'motion' && (
         <div className="flex-1 min-h-0 flex flex-col p-3 gap-2.5 overflow-hidden">
           <div className="glass-pill flex items-center gap-2 px-3 h-9 rounded-xl shrink-0">
@@ -305,7 +283,7 @@ export default function SideDrawer({
               type="search"
               value={motionQuery}
               onChange={(e) => setMotionQuery(e.target.value)}
-              placeholder="Search 1,152 motion graphics..."
+              placeholder="Search motion..."
               aria-label="Search motion graphics"
               className="w-full bg-transparent text-xs outline-none"
               style={{ color: 'var(--ink-primary)' }}
@@ -320,7 +298,7 @@ export default function SideDrawer({
                   key={cat}
                   type="button"
                   onClick={() => setMotionCat(cat)}
-                  className="px-2.5 py-1 rounded-full text-[10px] font-semibold shrink-0"
+                  className="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0"
                   style={{
                     backgroundColor: active ? 'var(--cta-bg)' : 'var(--glass-subtle)',
                     color: active ? 'var(--cta-ink)' : 'var(--ink-secondary)',
@@ -332,41 +310,27 @@ export default function SideDrawer({
             })}
           </div>
 
-          <div className="text-[10px] font-mono px-0.5 shrink-0" style={{ color: 'var(--ink-muted)' }}>
-            {filteredMotion.length.toLocaleString()} live 60fps assets · Click to add
-          </div>
-
-          <VirtualizedGrid
-            items={filteredMotion}
-            columns={2}
-            rowHeight={116}
-            gap={8}
-            className="flex-1 min-h-0 pr-0.5"
-            renderItem={(mg) => (
+          <div className="flex-1 overflow-y-auto grid grid-cols-2 gap-2.5 pr-0.5 content-start">
+            {filteredMotion.map((mg) => (
               <button
                 key={mg.id}
                 type="button"
                 onClick={() => onAddMotionGraphic(mg)}
-                className="group rounded-xl border p-2 flex flex-col items-center justify-between gap-1 hover:border-[var(--accent)] transition-colors overflow-hidden"
+                className="group rounded-2xl border p-2.5 flex flex-col items-center justify-between gap-2 hover:border-[var(--accent)] transition-colors overflow-hidden"
                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--glass-subtle)' }}
               >
-                <div className="flex-1 w-full flex items-center justify-center overflow-hidden">
+                <div className="h-16 w-full flex items-center justify-center overflow-hidden">
                   <div
                     className={`w-16 h-14 flex items-center justify-center ${mg.cssClass}`}
                     dangerouslySetInnerHTML={{ __html: mg.svg }}
                   />
                 </div>
-                <div className="w-full flex items-center justify-between gap-1 pt-1 border-t" style={{ borderColor: 'var(--border)' }}>
-                  <span className="text-[9px] font-semibold truncate" style={{ color: 'var(--ink-primary)' }}>
-                    {mg.shortName}
-                  </span>
-                  <span className="text-[8px] font-mono uppercase px-1 rounded" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-ink)' }}>
-                    {mg.physicsLabel}
-                  </span>
-                </div>
+                <span className="text-xs font-semibold truncate w-full text-center" style={{ color: 'var(--ink-primary)' }}>
+                  {mg.name}
+                </span>
               </button>
-            )}
-          />
+            ))}
+          </div>
         </div>
       )}
 

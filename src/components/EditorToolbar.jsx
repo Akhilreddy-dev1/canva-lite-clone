@@ -309,11 +309,7 @@ export default function EditorToolbar({
               <MotionIcon variant="lid-shake"><Trash2 size={14} /></MotionIcon>
             </button>
           </>
-        ) : (
-          <span className="text-[11px] font-medium px-2 hidden sm:inline" style={{ color: 'var(--ink-muted)' }}>
-            Right-click canvas for menu · Drag to snap
-          </span>
-        )}
+        ) : null}
       </div>
 
       {/* Text Effects Glass Popover */}

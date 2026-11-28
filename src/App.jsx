@@ -51,6 +51,7 @@ import TimelineBar from './components/TimelineBar.jsx';
 import FloatingObjectBar from './components/FloatingObjectBar.jsx';
 import CanvasContextMenu from './components/CanvasContextMenu.jsx';
 import CreatorHome from './components/CreatorHome.jsx';
+import LandingPage3D from './components/LandingPage3D.jsx';
 import { GridSorterModal, PresentOverlay } from './components/StudioOverlays.jsx';
 import { ExportModal, ShareModal, ShortcutsModal, Toast } from './components/Modals.jsx';
 
@@ -73,7 +74,7 @@ export default function App() {
   const pagesRef = useRef([]);
   const historiesRef = useRef({});
 
-  const [viewMode, setViewMode] = useState('editor'); // 'editor' | 'home'
+  const [viewMode, setViewMode] = useState('landing'); // 'landing' | 'home' | 'editor'
   const [theme, setTheme] = useState(() => loadTheme());
   const [projectId, setProjectId] = useState(() => `proj-${Date.now()}`);
   const [title, setTitle] = useState('Atelier Editorial Concept');
@@ -326,10 +327,10 @@ export default function App() {
     canvas.on('object:removed', onObjectMutated);
     canvas.on('path:created', onPathCreated);
 
-    // Load a crisp starter template from the 3,200+ engine
+    // Load an iconic starter template on the canvas
     isRestoringRef.current = true;
     const catalog = getTemplateCatalog();
-    const starter = catalog.find((t) => t.blueprintId === 'editorial-frame' && t.palette.id === 'ivory-ink') || catalog[0];
+    const starter = catalog.find((t) => t.id === 'apple-keynote-slide') || catalog[0];
     const built = starter.build(fabric, width, height);
     canvas.setBackgroundColor(built.background, () => {});
     setCanvasBackground(built.backgroundHex || '#f4f1ea');
@@ -1473,6 +1474,28 @@ export default function App() {
 
   return (
     <div className="studio-desk h-screen w-screen overflow-hidden relative">
+      {/* 3D Interactive Landing Page ("canva my ass") */}
+      {viewMode === 'landing' && (
+        <div className="absolute inset-0 z-50">
+          <LandingPage3D
+            theme={theme}
+            onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            onEnterEditor={() => setViewMode('editor')}
+            onOpenTemplates={() => setViewMode('home')}
+            onPickTemplate={(tpl) => {
+              logicalSizeRef.current = { width: tpl.width, height: tpl.height };
+              setCanvasSize({ width: tpl.width, height: tpl.height });
+              setTitle(tpl.name);
+              setViewMode('editor');
+              setTimeout(() => {
+                handleApplyTemplate(tpl);
+                fitZoomToStage(tpl.width, tpl.height);
+              }, 40);
+            }}
+          />
+        </div>
+      )}
+
       {/* Creator Home Hub Overlay (keeps Fabric canvas mounted underneath cleanly) */}
       {viewMode === 'home' && (
         <div className="absolute inset-0 z-40">
@@ -1482,6 +1505,7 @@ export default function App() {
             savedProjects={savedProjects}
             favorites={favorites}
             onToggleFavorite={handleToggleFavorite}
+            onOpenLanding={() => setViewMode('landing')}
             onOpenEditor={() => setViewMode('editor')}
             onStartBlankFormat={(fmt) => {
               handleNewProject(fmt);
@@ -1521,6 +1545,7 @@ export default function App() {
           onToggleInspector={() => setInspectorOpen((v) => !v)}
           timelineOpen={timelineOpen}
           onToggleTimeline={() => setTimelineOpen((v) => !v)}
+          onOpenLanding={() => setViewMode('landing')}
           onOpenHome={() => setViewMode('home')}
           onOpenPresent={() => setPresentOpen(true)}
           onOpenShare={() => setShareOpen(true)}

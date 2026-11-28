@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { FORMAT_SPECS } from '../data/contentPacks.js';
 import MotionIcon from './MotionIcon.jsx';
+import AtelierLogo from './AtelierLogo.jsx';
 
 export default function TopBar({
   title,
@@ -35,6 +36,7 @@ export default function TopBar({
   onToggleInspector,
   timelineOpen,
   onToggleTimeline,
+  onOpenLanding,
   onOpenHome,
   onOpenPresent,
   onOpenShare,
@@ -89,17 +91,16 @@ export default function TopBar({
           <span className="hidden lg:inline text-xs font-semibold">Home</span>
         </button>
 
-        <div className="flex items-center gap-2 shrink-0 pr-2 border-r" style={{ borderColor: 'var(--border)' }}>
-          <div
-            className="w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-sm text-white shadow-sm"
-            style={{ background: 'linear-gradient(135deg, #007aff 0%, #0d9488 100%)' }}
-          >
-            A
-          </div>
-          <span className="font-bold text-sm tracking-tight hidden sm:inline" style={{ color: 'var(--ink-primary)' }}>
-            Atelier
-          </span>
-        </div>
+        <button
+          type="button"
+          onClick={onOpenLanding}
+          title="Back to 3D Landing"
+          aria-label="Atelier Home"
+          className="flex items-center shrink-0 pr-2 border-r"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <AtelierLogo size={28} />
+        </button>
 
         <input
           type="text"
