@@ -1,0 +1,107 @@
+export const FONT_FAMILIES = [
+  'Plus Jakarta Sans',
+  'Archivo Black',
+  'Bebas Neue',
+  'Abril Fatface',
+  'DM Serif Display',
+  'Great Vibes',
+  'Caveat',
+  'Playfair Display',
+  'Space Grotesk',
+  'Instrument Serif',
+  'Syne',
+  'DM Sans',
+  'Inter',
+  'Lora',
+  'Oswald',
+  'JetBrains Mono',
+  'Georgia',
+  'Arial',
+  'Courier New',
+];
+
+export const FONT_PAIRINGS = [
+  {
+    id: 'editorial-classic',
+    label: 'Editorial Classic',
+    headingFont: 'Playfair Display',
+    headingText: 'Modern Craft',
+    bodyFont: 'Plus Jakarta Sans',
+    bodyText: 'Timeless serif headings paired with crisp humanist body copy.',
+  },
+  {
+    id: 'swiss-tech',
+    label: 'Swiss Geometric',
+    headingFont: 'Space Grotesk',
+    headingText: 'LAUNCH DAY',
+    bodyFont: 'JetBrains Mono',
+    bodyText: 'V2.4 RELEASE — DESIGN SYSTEMS BUILT FOR VELOCITY',
+  },
+  {
+    id: 'gallery-minimal',
+    label: 'Gallery Serif',
+    headingFont: 'Instrument Serif',
+    headingText: 'Quiet Luxury',
+    bodyFont: 'DM Sans',
+    bodyText: 'Curated exhibition typography with generous negative space.',
+  },
+  {
+    id: 'bold-poster',
+    label: 'Bold Poster',
+    headingFont: 'Syne',
+    headingText: 'MAKE WAVES',
+    bodyFont: 'Inter',
+    bodyText: 'High-impact display type for posters and campaign banners.',
+  },
+];
+
+export const VECTOR_STICKERS = [
+  {
+    id: 'sparkle',
+    label: 'Sparkle',
+    viewBox: '0 0 24 24',
+    path: 'M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z',
+  },
+  {
+    id: 'heart',
+    label: 'Heart',
+    viewBox: '0 0 24 24',
+    path: 'M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z',
+  },
+  {
+    id: 'bolt',
+    label: 'Bolt',
+    viewBox: '0 0 24 24',
+    path: 'M13 2L4 14H11L10 22L20 10H13L13 2Z',
+  },
+  {
+    id: 'crown',
+    label: 'Crown',
+    viewBox: '0 0 24 24',
+    path: 'M3 18L5 7L9.5 11L12 5L14.5 11L19 7L21 18H3Z',
+  },
+  {
+    id: 'badge-check',
+    label: 'Verified',
+    viewBox: '0 0 24 24',
+    path: 'M12 2L14.6 4.1L17.9 3.8L19.1 6.9L22 8.6L21.3 11.9L22.9 14.8L20.5 17.1L20.3 20.4L17 21.1L14.7 23.5L12 21.9L9.3 23.5L7 21.1L3.7 20.4L3.5 17.1L1.1 14.8L2.7 11.9L2 8.6L4.9 6.9L6.1 3.8L9.4 4.1L12 2Z',
+  },
+  {
+    id: 'arrow-right',
+    label: 'Arrow',
+    viewBox: '0 0 24 24',
+    path: 'M4 11H16.17L10.58 5.41L12 4L20 12L12 20L10.59 18.59L16.17 13H4V11Z',
+  },
+  {
+    id: 'bookmark',
+    label: 'Ribbon',
+    viewBox: '0 0 24 24',
+    path: 'M6 3H18V21L12 17L6 21V3Z',
+  },
+  {
+    id: 'speech',
+    label: 'Callout',
+    viewBox: '0 0 24 24',
+    path: 'M4 4H20C21.1 4 22 4.9 22 6V16C22 17.1 21.1 18 20 18H8L4 22V6C4 4.9 4.9 4 4 4Z',
+  },
+];
